@@ -1,0 +1,183 @@
+[
+  {
+    "student_id": "ST001",
+    "name": "Ishaan Verma",
+    "grade": 8,
+    "coach_id": "C01",
+    "parent_ids": [
+      "P001"
+    ],
+    "status": "active",
+    "joined_on": "2026-04-12",
+    "phone": "+91-90000-10001"
+  },
+  {
+    "student_id": "ST002",
+    "name": "Diya Kapoor",
+    "grade": 10,
+    "coach_id": "C01",
+    "parent_ids": [
+      "P002"
+    ],
+    "status": "active",
+    "joined_on": "2026-03-02",
+    "phone": "+91-90000-10002"
+  },
+  {
+    "student_id": "ST003",
+    "name": "Aarav Mehta",
+    "grade": 9,
+    "coach_id": "C02",
+    "parent_ids": [
+      "P003"
+    ],
+    "status": "active",
+    "joined_on": "2026-05-20",
+    "phone": "+91-90000-10003"
+  },
+  {
+    "student_id": "ST004",
+    "name": "Meera Iyer",
+    "grade": 11,
+    "coach_id": "C03",
+    "parent_ids": [
+      "P005"
+    ],
+    "status": "active",
+    "joined_on": "2026-02-15",
+    "phone": "+91-90000-10004"
+  },
+  {
+    "student_id": "ST005",
+    "name": "Kabir Sethi",
+    "grade": 7,
+    "coach_id": "C01",
+    "parent_ids": [
+      "P004"
+    ],
+    "status": "active",
+    "joined_on": "2026-06-01",
+    "phone": "+91-90000-10005"
+  },
+  {
+    "student_id": "ST006",
+    "name": "Anaya Sethi",
+    "grade": 10,
+    "coach_id": "C02",
+    "parent_ids": [
+      "P004"
+    ],
+    "status": "active",
+    "joined_on": "2026-06-01",
+    "phone": "+91-90000-10006"
+  },
+  {
+    "student_id": "ST007",
+    "name": "Rohan Bhatia",
+    "grade": 12,
+    "coach_id": "C03",
+    "parent_ids": [
+      "P008"
+    ],
+    "status": "active",
+    "joined_on": "2026-01-10",
+    "phone": "+91-90000-10007"
+  },
+  {
+    "student_id": "ST008",
+    "name": "Tara Nair",
+    "grade": 9,
+    "coach_id": "C01",
+    "parent_ids": [
+      "P006",
+      "P007"
+    ],
+    "status": "active",
+    "joined_on": "2026-07-08",
+    "phone": "+91-90000-10008"
+  },
+  {
+    "student_id": "ST009",
+    "name": "Vivaan Gupta",
+    "grade": 6,
+    "coach_id": "C02",
+    "parent_ids": [
+      "P009"
+    ],
+    "status": "active",
+    "joined_on": "2026-08-19",
+    "phone": "+91-90000-10009"
+  },
+  {
+    "student_id": "ST010",
+    "name": "Saanvi Reddy",
+    "grade": 11,
+    "coach_id": "C03",
+    "parent_ids": [
+      "P010"
+    ],
+    "status": "active",
+    "joined_on": "2026-03-25",
+    "phone": "+91-90000-10010"
+  },
+  {
+    "student_id": "ST011",
+    "name": " aarav khanna",
+    "grade": 11,
+    "coach_id": "C02",
+    "parent_ids": [
+      "P011"
+    ],
+    "status": "active",
+    "joined_on": "2026-04-30",
+    "phone": "+91-90000-10011"
+  },
+  {
+    "student_id": "ST012",
+    "name": "Zoya Farooqui",
+    "grade": 8,
+    "coach_id": "C01",
+    "parent_ids": [
+      "P012"
+    ],
+    "status": "active",
+    "joined_on": "2026-05-05",
+    "phone": "+91-90000-10012"
+  },
+  {
+    "student_id": "ST013",
+    "name": "Arjun Malhotra",
+    "grade": 10,
+    "coach_id": "C03",
+    "parent_ids": [
+      "P013"
+    ],
+    "status": "paused",
+    "joined_on": "2026-02-01",
+    "phone": "+91-90000-10013"
+  },
+  {
+    "student_id": "ST014",
+    "name": "Kiara D'Souza",
+    "grade": 9,
+    "coach_id": "C02",
+    "parent_ids": [
+      "P014"
+    ],
+    "status": "active",
+    "joined_on": "2026-09-14",
+    "phone": "+91-90000-10014"
+  },
+  {
+    "student_id": "ST015",
+    "name": "Neil Banerjee",
+    "grade": 7,
+    "coach_id": "C03",
+    "parent_ids": [
+      "P015"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-14",
+    "phone": "+91-90000-10015"
+  }
+]

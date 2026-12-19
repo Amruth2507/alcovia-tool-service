@@ -1,0 +1,275 @@
+[
+  {
+    "tool": "list_students",
+    "request": {
+      "caller_id": "P001",
+      "role": "parent",
+      "args": {}
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "students": [
+          {
+            "student_id": "ST001",
+            "name": "Ishaan Verma",
+            "grade": 8,
+            "coach_id": "C01",
+            "status": "active"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "get_roadmap",
+    "request": {
+      "caller_id": "ST001",
+      "role": "teen",
+      "args": {
+        "student_id": "ST001"
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "student_id": "ST001",
+        "updated_at": "2026-12-01",
+        "goals": [
+          {
+            "goal_id": "ST001-G1",
+            "title": "Career exploration",
+            "milestones": [
+              {
+                "milestone_id": "ST001-G1-M1",
+                "title": "Shortlist three career paths",
+                "status": "done",
+                "due_date": "2026-10-24"
+              },
+              {
+                "milestone_id": "ST001-G1-M2",
+                "title": "Interview two professionals",
+                "status": "done",
+                "due_date": "2026-12-07"
+              },
+              {
+                "milestone_id": "ST001-G1-M3",
+                "title": "Write a one-page career hypothesis",
+                "status": "in_progress",
+                "due_date": "2027-01-17"
+              },
+              {
+                "milestone_id": "ST001-G1-M4",
+                "title": "Shadow a professional for a day",
+                "status": "not_started",
+                "due_date": "2027-03-17"
+              }
+            ]
+          },
+          {
+            "goal_id": "ST001-G2",
+            "title": "Entrepreneurship",
+            "milestones": [
+              {
+                "milestone_id": "ST001-G2-M1",
+                "title": "Validate a business idea",
+                "status": "done",
+                "due_date": "2026-11-03"
+              },
+              {
+                "milestone_id": "ST001-G2-M2",
+                "title": "Make the first sale",
+                "status": "done",
+                "due_date": "2026-12-01"
+              },
+              {
+                "milestone_id": "ST001-G2-M3",
+                "title": "Write a one-page business plan",
+                "status": "in_progress",
+                "due_date": "2027-01-16"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "list_sessions",
+    "request": {
+      "caller_id": "ST001",
+      "role": "teen",
+      "args": {
+        "student_id": "ST001",
+        "status": "upcoming"
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "sessions": [
+          {
+            "session_id": "S001",
+            "student_id": "ST001",
+            "type": "mentor_1on1",
+            "mentor_name": "Karan Oberoi",
+            "start": "2026-12-22T18:00:00+05:30",
+            "duration_min": 45,
+            "status": "scheduled",
+            "summary": null
+          },
+          {
+            "session_id": "S016",
+            "student_id": "ST001",
+            "type": "mentor_1on1",
+            "mentor_name": "Aditya Rao",
+            "start": "2027-01-05T17:30:00+05:30",
+            "duration_min": 45,
+            "status": "scheduled",
+            "summary": null
+          }
+        ]
+      }
+    },
+    "note": "Sessions are sorted by start time, earliest first."
+  },
+  {
+    "tool": "get_progress",
+    "request": {
+      "caller_id": "P012",
+      "role": "parent",
+      "args": {
+        "student_id": "ST012",
+        "from": "2026-11-01",
+        "to": "2026-12-21"
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "entries": [
+          {
+            "log_id": "L045",
+            "student_id": "ST012",
+            "date": "2026-11-06",
+            "text": "Missed the weekly task; rescheduled for next week."
+          },
+          {
+            "log_id": "L046",
+            "student_id": "ST012",
+            "date": "2026-12-05",
+            "text": "Submitted the draft; waiting for mentor feedback."
+          },
+          {
+            "log_id": "L047",
+            "student_id": "ST012",
+            "date": "2026-12-10",
+            "text": "Completed this week's reading and shared notes."
+          },
+          {
+            "log_id": "L048",
+            "student_id": "ST012",
+            "date": "2026-12-17",
+            "text": "Submitted the draft; waiting for mentor feedback."
+          }
+        ]
+      }
+    },
+    "note": "Entries are sorted by date, earliest first. 'from' and 'to' are inclusive."
+  },
+  {
+    "tool": "search_faqs",
+    "request": {
+      "caller_id": "ST004",
+      "role": "teen",
+      "args": {
+        "query": "how long is a mentor session"
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "results": [
+          {
+            "faq_id": "F004",
+            "question": "How long is a mentor session?",
+            "answer": "A one-on-one mentor session is 45 minutes. Coach check-ins are 30 minutes.",
+            "updated_at": "2026-02-11"
+          }
+        ]
+      }
+    },
+    "note": "We check that the right entry comes first and that entries the caller should not get are absent. Other relevant entries after it are fine. How you match a query to an entry is up to you."
+  },
+  {
+    "tool": "reschedule_session",
+    "request": {
+      "caller_id": "P014",
+      "role": "parent",
+      "args": {
+        "session_id": "S005",
+        "new_datetime": "2026-12-28T17:30:00+05:30"
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "session": {
+          "session_id": "S005",
+          "student_id": "ST014",
+          "type": "mentor_1on1",
+          "mentor_name": "Nikhil Desai",
+          "start": "2026-12-28T17:30:00+05:30",
+          "duration_min": 45,
+          "status": "scheduled",
+          "summary": null
+        }
+      }
+    }
+  },
+  {
+    "tool": "escalate_to_coach",
+    "request": {
+      "caller_id": "P009",
+      "role": "parent",
+      "args": {
+        "student_id": "ST009",
+        "reason": "mentor_change",
+        "summary": "Parent asked to change Vivaan's mentor because the current session timings clash with his football practice. They prefer weekday evenings after 6 PM."
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "task": {
+          "task_id": "T-0001",
+          "student_id": "ST009",
+          "coach_id": "C02",
+          "reason": "mentor_change"
+        }
+      }
+    },
+    "note": "task_id can be any unique string."
+  },
+  {
+    "tool": "log_feedback",
+    "request": {
+      "caller_id": "ST010",
+      "role": "teen",
+      "args": {
+        "student_id": "ST010",
+        "text": "The last workshop was too fast. I could not finish the exercise."
+      }
+    },
+    "response": {
+      "ok": true,
+      "data": {
+        "feedback": {
+          "feedback_id": "FB-0001",
+          "student_id": "ST010"
+        }
+      }
+    },
+    "note": "feedback_id can be any unique string."
+  }
+]

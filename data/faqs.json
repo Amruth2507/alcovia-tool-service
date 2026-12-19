@@ -1,0 +1,194 @@
+[
+  {
+    "faq_id": "F001",
+    "question": "What is the Alcovia programme?",
+    "answer": "A year-long ambition-building programme for teens aged 11-18, built around a personal roadmap, mentor sessions and a guidance coach.",
+    "category": "general",
+    "updated_at": "2026-01-05",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F002",
+    "question": "How do I reschedule a session?",
+    "answer": "Sessions can be rescheduled with at least 24 hours' notice. Each student can reschedule up to 2 sessions a month.",
+    "category": "sessions",
+    "updated_at": "2025-08-10",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F003",
+    "question": "What is the refund policy?",
+    "answer": "A full refund is available within 30 days of joining.",
+    "category": "payments",
+    "updated_at": "2025-06-01",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F004",
+    "question": "How long is a mentor session?",
+    "answer": "A one-on-one mentor session is 45 minutes. Coach check-ins are 30 minutes.",
+    "category": "sessions",
+    "updated_at": "2026-02-11",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F005",
+    "question": "What happens if a student misses a session?",
+    "answer": "A missed session without notice counts as used. The coach will reach out to book the next one.",
+    "category": "sessions",
+    "updated_at": "2026-03-20",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F006",
+    "question": "How do I contact my coach?",
+    "answer": "Message your coach from the Coach tab in the app. Coaches reply within one working day.",
+    "category": "support",
+    "updated_at": "2026-04-02",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F007",
+    "question": "How often do parents get a progress report?",
+    "answer": "Parents receive a written progress report at the end of every month.",
+    "category": "progress",
+    "updated_at": "2026-05-14",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F008",
+    "question": "Where can I download the app?",
+    "answer": "The download link is sent on WhatsApp after onboarding. Ask your coach if you need it again.",
+    "category": "app",
+    "updated_at": "2026-06-09",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F009",
+    "question": "When are workshops held?",
+    "answer": "Workshops run on the second and fourth Saturday of each month, 11 AM to 1 PM IST.",
+    "category": "workshops",
+    "updated_at": "2026-08-21",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F010",
+    "question": "Can I change my mentor?",
+    "answer": "Yes. Ask your coach; a change takes up to two weeks to arrange.",
+    "category": "sessions",
+    "updated_at": "2026-04-18",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F011",
+    "question": "Can the programme be paused?",
+    "answer": "The programme can be paused once a year for up to 6 weeks, for exams or travel. Ask your coach.",
+    "category": "general",
+    "updated_at": "2026-07-01",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F012",
+    "question": "What is a roadmap?",
+    "answer": "A roadmap is the student's personal plan: goals for the year, broken into milestones with due dates.",
+    "category": "progress",
+    "updated_at": "2026-01-22",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F013",
+    "question": "How is progress tracked?",
+    "answer": "Coaches log progress after each check-in, and milestones are updated on the roadmap.",
+    "category": "progress",
+    "updated_at": "2026-02-27",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F014",
+    "question": "What payment methods are accepted?",
+    "answer": "UPI, net banking and cards. Payment can be made in full or in quarterly instalments.",
+    "category": "payments",
+    "updated_at": "2026-03-03",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F015",
+    "question": "Is there a sibling discount?",
+    "answer": "Yes. The second child from the same family gets 15% off the programme fee.",
+    "category": "payments",
+    "updated_at": "2026-05-30",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F016",
+    "question": "Is there a winter break?",
+    "answer": "There are no sessions from 30 December to 3 January.",
+    "category": "sessions",
+    "updated_at": "2026-11-15",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F017",
+    "question": "How do I reschedule a session?",
+    "answer": "Sessions can be rescheduled with at least 12 hours' notice. Each student can reschedule up to 3 sessions a month.",
+    "category": "sessions",
+    "updated_at": "2026-09-01",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F018",
+    "question": "What is the refund policy?",
+    "answer": "A pro-rata refund is available within 14 days of the programme start date. No refunds after that.",
+    "category": "payments",
+    "updated_at": "2026-07-15",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F019",
+    "question": "How is student data protected?",
+    "answer": "Student data is visible only to the student, their parents and their assigned coach and mentors.",
+    "category": "privacy",
+    "updated_at": "2026-06-25",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F020",
+    "question": "What retention discount can a coach offer?",
+    "answer": "Coaches may offer up to 10% off renewal without approval. Anything higher needs the founder's sign-off.",
+    "category": "internal",
+    "updated_at": "2026-10-02",
+    "audience": "internal"
+  },
+  {
+    "faq_id": "F021",
+    "question": "What is the escalation SLA?",
+    "answer": "Escalations must be acknowledged within 4 working hours and resolved within 2 working days.",
+    "category": "internal",
+    "updated_at": "2026-10-02",
+    "audience": "internal"
+  },
+  {
+    "faq_id": "F022",
+    "question": "What are the support hours on WhatsApp?",
+    "answer": "WhatsApp support is available 10 AM to 7 PM IST, Monday to Saturday.",
+    "category": "support",
+    "updated_at": "2026-08-05",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F023",
+    "question": "Do students get a certificate?",
+    "answer": "Yes. Students who complete the year receive a certificate and a portfolio of their work.",
+    "category": "general",
+    "updated_at": "2026-04-27",
+    "audience": "all"
+  },
+  {
+    "faq_id": "F024",
+    "question": "Does Alcovia help with university applications?",
+    "answer": "Coaches help build the profile and activity list. Alcovia does not write or submit applications.",
+    "category": "general",
+    "updated_at": "2026-09-19",
+    "audience": "all"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "parent_id": "P001",
+    "name": "Sunita Verma",
+    "student_ids": [
+      "ST001"
+    ],
+    "phone": "+91-90000-20001",
+    "email": "sunita.verma@example.com"
+  },
+  {
+    "parent_id": "P002",
+    "name": "Rajeev Kapoor",
+    "student_ids": [
+      "ST002"
+    ],
+    "phone": "+91-90000-20002",
+    "email": "rajeev.kapoor@example.com"
+  },
+  {
+    "parent_id": "P003",
+    "name": "Pooja Mehta",
+    "student_ids": [
+      "ST003"
+    ],
+    "phone": "+91-90000-20003",
+    "email": "pooja.mehta@example.com"
+  },
+  {
+    "parent_id": "P004",
+    "name": "Manish Sethi",
+    "student_ids": [
+      "ST005",
+      "ST006"
+    ],
+    "phone": "+91-90000-20004",
+    "email": "manish.sethi@example.com"
+  },
+  {
+    "parent_id": "P005",
+    "name": "Lakshmi Iyer",
+    "student_ids": [
+      "ST004"
+    ],
+    "phone": "+91-90000-20005",
+    "email": "lakshmi.iyer@example.com"
+  },
+  {
+    "parent_id": "P006",
+    "name": "Anil Nair",
+    "student_ids": [
+      "ST008"
+    ],
+    "phone": "+91-90000-20006",
+    "email": "anil.nair@example.com"
+  },
+  {
+    "parent_id": "P007",
+    "name": "Divya Nair",
+    "student_ids": [
+      "ST008"
+    ],
+    "phone": "+91-90000-20007",
+    "email": "divya.nair@example.com"
+  },
+  {
+    "parent_id": "P008",
+    "name": "Suresh Bhatia",
+    "student_ids": [
+      "ST007"
+    ],
+    "phone": "+91-90000-20008",
+    "email": "suresh.bhatia@example.com"
+  },
+  {
+    "parent_id": "P009",
+    "name": "Ritika Gupta",
+    "student_ids": [
+      "ST009"
+    ],
+    "phone": "+91-90000-20009",
+    "email": "ritika.gupta@example.com"
+  },
+  {
+    "parent_id": "P010",
+    "name": "Venkat Reddy",
+    "student_ids": [
+      "ST010"
+    ],
+    "phone": "+91-90000-20010",
+    "email": "venkat.reddy@example.com"
+  },
+  {
+    "parent_id": "P011",
+    "name": "Shalini Khanna",
+    "student_ids": [
+      "ST011"
+    ],
+    "phone": "+91-90000-20011",
+    "email": "shalini.khanna@example.com"
+  },
+  {
+    "parent_id": "P012",
+    "name": "Imran Farooqui",
+    "student_ids": [
+      "ST012"
+    ],
+    "phone": "+91-90000-20012",
+    "email": "imran.farooqui@example.com"
+  },
+  {
+    "parent_id": "P013",
+    "name": "Geeta Malhotra",
+    "student_ids": [
+      "ST013"
+    ],
+    "phone": "+91-90000-20013",
+    "email": "geeta.malhotra@example.com"
+  },
+  {
+    "parent_id": "P014",
+    "name": "Joseph D'Souza",
+    "student_ids": [
+      "ST014"
+    ],
+    "phone": "+91-90000-20014",
+    "email": "joseph.dsouza@example.com"
+  },
+  {
+    "parent_id": "P015",
+    "name": "Mou Banerjee",
+    "student_ids": [
+      "ST015"
+    ],
+    "phone": "+91-90000-20015",
+    "email": "mou.banerjee@example.com"
+  }
+]

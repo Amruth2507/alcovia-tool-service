@@ -1,0 +1,401 @@
+[
+  {
+    "log_id": "L001",
+    "student_id": "ST001",
+    "date": "2026-10-30",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L002",
+    "student_id": "ST001",
+    "date": "2026-11-22",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L003",
+    "student_id": "ST001",
+    "date": "2026-11-17",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L004",
+    "student_id": "ST001",
+    "date": "2026-11-25",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L005",
+    "student_id": "ST002",
+    "date": "2026-12-07",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L006",
+    "student_id": "ST002",
+    "date": "17/12/2026",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L007",
+    "student_id": "ST002",
+    "date": "2026-11-22",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L008",
+    "student_id": "ST002",
+    "date": "2026-11-16",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L009",
+    "student_id": "ST003",
+    "date": "2026-11-06",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L010",
+    "student_id": "st003",
+    "date": "2026-11-02",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L011",
+    "student_id": "ST003",
+    "date": "2026-11-07",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L012",
+    "student_id": "ST003",
+    "date": "2026-11-26",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L013",
+    "student_id": "ST004",
+    "date": "2026-12-15",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L014",
+    "student_id": "ST004",
+    "date": "2026-10-22",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L015",
+    "student_id": "ST004",
+    "date": "2026-11-10",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L016",
+    "student_id": "ST004",
+    "date": "2026-11-07",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L017",
+    "student_id": "ST005",
+    "date": "2026-11-03",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L018",
+    "student_id": "ST005",
+    "date": "2026-11-17",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L019",
+    "student_id": "ST005",
+    "date": "2026-11-07",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L020",
+    "student_id": "ST005",
+    "date": "2026-11-29",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L021",
+    "student_id": "ST006",
+    "date": "2026-11-05",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L022",
+    "student_id": "ST006",
+    "date": "2026-11-14",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L023",
+    "student_id": "ST006",
+    "date": "07/12/2026",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L024",
+    "student_id": "ST006",
+    "date": "2026-11-07",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L025",
+    "student_id": "ST007",
+    "date": "2026-11-06",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L026",
+    "student_id": "ST007",
+    "date": "2026-10-23",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L027",
+    "student_id": "ST007",
+    "date": "2026-11-10",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L028",
+    "student_id": "ST007",
+    "date": "2026-11-30",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L029",
+    "student_id": "ST008",
+    "date": "2026-11-14",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L030",
+    "student_id": "ST008",
+    "date": "2026-11-30",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L031",
+    "student_id": "ST008",
+    "date": "2026-12-06",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L032",
+    "student_id": "ST008",
+    "date": "2026-10-30",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L033",
+    "student_id": "ST009",
+    "date": "2026-11-11",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L034",
+    "student_id": "ST009",
+    "date": "2026-11-29",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L035",
+    "student_id": "ST009",
+    "date": "2026-11-21",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L036",
+    "student_id": "ST009",
+    "date": "2026-11-06",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L037",
+    "student_id": "ST010",
+    "date": "2026-11-17",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L038",
+    "student_id": "ST010",
+    "date": "2026-10-30",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L039",
+    "student_id": "ST010",
+    "date": "2026-12-09",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L040",
+    "student_id": "ST010",
+    "date": "2026-12-14",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L041",
+    "student_id": "ST011",
+    "date": "2026-11-17",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L042",
+    "student_id": "ST011",
+    "date": "09/11/2026",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L043",
+    "student_id": "ST011",
+    "date": "2026-11-28",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L044",
+    "student_id": "ST011",
+    "date": "2026-10-28",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L045",
+    "student_id": "ST012",
+    "date": "2026-11-06",
+    "text": "Missed the weekly task; rescheduled for next week.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L046",
+    "student_id": "ST012",
+    "date": "2026-12-05",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L047",
+    "student_id": "ST012",
+    "date": "2026-12-10",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L048",
+    "student_id": "ST012",
+    "date": "2026-12-17",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C01"
+  },
+  {
+    "log_id": "L049",
+    "student_id": "ST013",
+    "date": "2026-11-19",
+    "text": "Presented in the peer circle; got good feedback.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L050",
+    "student_id": "ST013",
+    "date": "2026-10-26",
+    "text": "Completed this week's reading and shared notes.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L051",
+    "student_id": "ST013",
+    "date": "2026-11-20",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L052",
+    "student_id": "ST013",
+    "date": "2026-10-24",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C03"
+  },
+  {
+    "log_id": "L053",
+    "student_id": "ST014",
+    "date": "2026-11-13",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L054",
+    "student_id": "ST014",
+    "date": "2026-11-04",
+    "text": "Updated the project board and closed two tasks.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L055",
+    "student_id": "ST014",
+    "date": "2026-11-25",
+    "text": "Finished user interviews and summarised findings.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L056",
+    "student_id": "ST014",
+    "date": "2026-11-24",
+    "text": "Submitted the draft; waiting for mentor feedback.",
+    "logged_by": "C02"
+  },
+  {
+    "log_id": "L057",
+    "student_id": "ST002",
+    "date": "2026-12-18",
+    "text": "'Build the first prototype' is still pending; not submitted yet.",
+    "logged_by": "C01"
+  }
+]

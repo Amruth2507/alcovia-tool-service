@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alcovia Assistant — Tool Playground</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --err-bg: #fef2f2;
+      --err-text: #b91c1c;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 650;
+      margin: 0;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    .layout {
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 20px 32px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px 4px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tool-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .tool-item:hover { background: #f1f5f9; }
+    .tool-item.active {
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .caller-grid {
+      display: grid;
+      grid-template-columns: 150px 180px 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 720px) {
+      .caller-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .tool-header h2 {
+      font-family: var(--mono);
+      font-size: 16px;
+      margin: 0;
+    }
+    .tool-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .req-badge {
+      color: #dc2626;
+      margin-left: 3px;
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .response-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.err { background: var(--err-bg); color: var(--err-text); }
+    .pill.idle { background: #f1f5f9; color: var(--muted); }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      overflow-x: auto;
+      max-height: 420px;
+    }
+
+    .toast {
+      font-size: 12px;
+      color: var(--ok-text);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Alcovia Tool Layer</h1>
+        <span>Live explorer for GET /tools, POST /tools/&lt;name&gt;, and POST /reset</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="resetToast" class="toast"></span>
+      <a href="/docs" class="btn-secondary" style="text-decoration:none;">Swagger</a>
+      <a href="/tools" class="btn-secondary" style="text-decoration:none;">Raw Schema</a>
+      <button id="resetBtn" class="btn-secondary" type="button">Reset Dataset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="card">
+      <div class="sidebar-title">Tools</div>
+      <div id="toolList" class="tool-list">Loading...</div>
+    </aside>
+
+    <section class="main-stack">
+      <div class="card">
+        <div class="caller-grid">
+          <div>
+            <label for="roleSelect">Role</label>
+            <select id="roleSelect">
+              <option value="teen">teen</option>
+              <option value="parent" selected>parent</option>
+              <option value="coach">coach</option>
+            </select>
+          </div>
+          <div>
+            <label for="callerIdInput">Caller ID</label>
+            <input id="callerIdInput" type="text" value="P001" placeholder="e.g. ST001, P004, C01" />
+          </div>
+          <div>
+            <label>Quick Scenarios</label>
+            <div class="chips" id="presetChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tool-header">
+          <h2 id="activeToolName">—</h2>
+          <button id="runBtn" class="btn-primary" type="button">Run Tool</button>
+        </div>
+        <p id="activeToolDesc" class="tool-desc"></p>
+        <div id="argFields" class="fields"></div>
+      </div>
+
+      <div class="card">
+        <div class="response-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="font-size:13px;">Response</strong>
+            <span id="statusPill" class="pill idle">Ready</span>
+          </div>
+          <span id="latencyText" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <pre id="responseBox">{ "hint": "Pick a tool or quick scenario and click Run Tool." }</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = [
+      { label: "Multi-child parent (P004)", role: "parent", caller_id: "P004", tool: "list_students", args: {} },
+      { label: "Privacy block (ST001 → ST002)", role: "teen", caller_id: "ST001", tool: "get_roadmap", args: { student_id: "ST002" } },
+      { label: "12h cutoff (S007)", role: "teen", caller_id: "ST007", tool: "reschedule_session", args: { session_id: "S007", new_datetime: "2026-12-24T17:00:00+05:30" } },
+      { label: "Roadmap conflict (ST002)", role: "parent", caller_id: "P002", tool: "get_roadmap", args: { student_id: "ST002" } },
+      { label: "Latest FAQ (reschedule)", role: "parent", caller_id: "P001", tool: "search_faqs", args: { query: "reschedule rules" } },
+      { label: "Internal FAQ (parent blocked)", role: "parent", caller_id: "P001", tool: "search_faqs", args: { query: "retention discount" } },
+      { label: "Reschedule S005", role: "parent", caller_id: "P014", tool: "reschedule_session", args: { session_id: "S005", new_datetime: "2026-12-28T17:30:00+05:30" } },
+    ];
+
+    let tools = [];
+    let activeTool = null;
+
+    const toolListEl = document.getElementById("toolList");
+    const activeNameEl = document.getElementById("activeToolName");
+    const activeDescEl = document.getElementById("activeToolDesc");
+    const argFieldsEl = document.getElementById("argFields");
+    const roleEl = document.getElementById("roleSelect");
+    const callerEl = document.getElementById("callerIdInput");
+    const responseBoxEl = document.getElementById("responseBox");
+    const statusPillEl = document.getElementById("statusPill");
+    const latencyEl = document.getElementById("latencyText");
+    const resetToastEl = document.getElementById("resetToast");
+
+    function renderToolList() {
+      toolListEl.innerHTML = "";
+      for (const t of tools) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tool-item" + (activeTool && activeTool.name === t.name ? " active" : "");
+        btn.textContent = t.name;
+        btn.onclick = () => selectTool(t.name);
+        toolListEl.appendChild(btn);
+      }
+    }
+
+    function selectTool(name, prefillArgs = {}) {
+      activeTool = tools.find((t) => t.name === name) || tools[0];
+      renderToolList();
+      activeNameEl.textContent = activeTool.name;
+      activeDescEl.textContent = activeTool.description;
+
+      const props = activeTool.parameters.properties || {};
+      const required = new Set(activeTool.parameters.required || []);
+      argFieldsEl.innerHTML = "";
+
+      for (const [key, spec] of Object.entries(props)) {
+        const wrap = document.createElement("div");
+        const label = document.createElement("label");
+        label.htmlFor = `arg_${key}`;
+        label.textContent = key;
+        if (required.has(key)) {
+          const req = document.createElement("span");
+          req.className = "req-badge";
+          req.textContent = "*";
+          label.appendChild(req);
+        }
+        wrap.appendChild(label);
+
+        let input;
+        if (spec.enum) {
+          input = document.createElement("select");
+          const blank = document.createElement("option");
+          blank.value = "";
+          blank.textContent = "(omitted)";
+          input.appendChild(blank);
+          for (const opt of spec.enum) {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = opt;
+            input.appendChild(o);
+          }
+        } else {
+          input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = spec.description || "";
+        }
+        input.id = `arg_${key}`;
+        input.dataset.argKey = key;
+        if (prefillArgs[key] !== undefined) input.value = prefillArgs[key];
+        if (input.tagName === "INPUT") {
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") runActiveTool();
+          });
+        }
+        wrap.appendChild(input);
+
+        if (spec.description) {
+          const hint = document.createElement("div");
+          hint.className = "field-hint";
+          hint.textContent = spec.description;
+          wrap.appendChild(hint);
+        }
+        argFieldsEl.appendChild(wrap);
+      }
+    }
+
+    const runBtnEl = document.getElementById("runBtn");
+
+    async function runActiveTool() {
+      if (!activeTool || runBtnEl.disabled) return;
+      const args = {};
+      for (const el of argFieldsEl.querySelectorAll("[data-arg-key]")) {
+        const val = el.value.trim();
+        if (val !== "") args[el.dataset.argKey] = val;
+      }
+
+      const payload = {
+        caller_id: callerEl.value.trim(),
+        role: roleEl.value,
+        args,
+      };
+
+      runBtnEl.disabled = true;
+      runBtnEl.textContent = "Running...";
+      const t0 = performance.now();
+      try {
+        const res = await fetch(`/tools/${activeTool.name}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        const ms = Math.round(performance.now() - t0);
+        latencyEl.textContent = `${ms} ms`;
+
+        if (data.ok) {
+          statusPillEl.className = "pill ok";
+          statusPillEl.textContent = "ok: true";
+        } else {
+          statusPillEl.className = "pill err";
+          statusPillEl.textContent = `error: ${data.error?.code || "unknown"}`;
+        }
+        responseBoxEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusPillEl.className = "pill err";
+        statusPillEl.textContent = "network error";
+        responseBoxEl.textContent = String(err);
+      } finally {
+        runBtnEl.disabled = false;
+        runBtnEl.textContent = "Run Tool";
+      }
+    }
+
+    async function resetDataset() {
+      const res = await fetch("/reset", { method: "POST" });
+      const data = await res.json();
+      resetToastEl.textContent = data.ok ? "Dataset & log reset" : "Reset failed";
+      setTimeout(() => { resetToastEl.textContent = ""; }, 2500);
+    }
+
+    function renderPresets() {
+      const container = document.getElementById("presetChips");
+      for (const p of PRESETS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          roleEl.value = p.role;
+          callerEl.value = p.caller_id;
+          selectTool(p.tool, p.args);
+          runActiveTool();
+        };
+        container.appendChild(btn);
+      }
+    }
+
+    document.getElementById("runBtn").onclick = runActiveTool;
+    document.getElementById("resetBtn").onclick = resetDataset;
+
+    async function init() {
+      renderPresets();
+      const res = await fetch("/tools");
+      const data = await res.json();
+      tools = data.tools || [];
+      if (tools.length) selectTool(tools[0].name);
+    }
+
+    init();
+  </script>
+</body>
+</html>

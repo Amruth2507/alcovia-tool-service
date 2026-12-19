@@ -1,0 +1,38 @@
+[
+  {
+    "coach_id": "C01",
+    "name": "Ritu Saxena",
+    "email": "ritu.saxena@example.com",
+    "student_ids": [
+      "ST001",
+      "ST002",
+      "ST005",
+      "ST008",
+      "ST012"
+    ]
+  },
+  {
+    "coach_id": "C02",
+    "name": "Dev Arora",
+    "email": "dev.arora@example.com",
+    "student_ids": [
+      "ST003",
+      "ST006",
+      "ST009",
+      "ST011",
+      "ST014"
+    ]
+  },
+  {
+    "coach_id": "C03",
+    "name": "Pallavi Joshi",
+    "email": "pallavi.joshi@example.com",
+    "student_ids": [
+      "ST004",
+      "ST007",
+      "ST010",
+      "ST013",
+      "ST015"
+    ]
+  }
+]

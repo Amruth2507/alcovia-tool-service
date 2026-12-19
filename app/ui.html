@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alcovia Assistant — Tool Playground</title>
+  <title>Alcovia Assistant — Tool Playground & Guide</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -18,6 +18,8 @@
       --ok-text: #047857;
       --err-bg: #fef2f2;
       --err-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
       --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -29,7 +31,7 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     header {
@@ -41,6 +43,9 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .brand {
@@ -64,10 +69,33 @@
       color: var(--muted);
     }
 
+    .nav-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     button {
@@ -86,19 +114,61 @@
       padding: 9px 16px;
     }
     .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 8px;
     }
     .btn-secondary:hover { background: #f1f5f9; }
 
-    .layout {
+    .container {
       max-width: 1180px;
       margin: 20px auto;
-      padding: 0 20px 32px;
+      padding: 0 20px 40px;
+    }
+
+    .hidden { display: none !important; }
+
+    .quickstart-bar {
+      background: var(--accent-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .quickstart-steps {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .layout {
       display: grid;
       grid-template-columns: 240px 1fr;
       gap: 20px;
@@ -262,6 +332,7 @@
     }
     .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
     .pill.err { background: var(--err-bg); color: var(--err-text); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
     .pill.idle { background: #f1f5f9; color: var(--muted); }
 
     pre {
@@ -281,6 +352,107 @@
       color: var(--ok-text);
       font-weight: 500;
     }
+
+    /* Guide styles */
+    .guide-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .guide-card h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+    .guide-card h3 {
+      font-size: 14px;
+      margin: 16px 0 6px;
+    }
+    .guide-card p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .guide-card ul, .guide-card ol {
+      margin: 0 0 10px;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .guide-card li { margin-bottom: 6px; }
+    .guide-card code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .try-link {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #c7d2fe;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .try-link:hover {
+      background: var(--accent);
+      color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -289,9 +461,15 @@
       <div class="brand-dot"></div>
       <div>
         <h1>Alcovia Tool Layer</h1>
-        <span>Live explorer for GET /tools, POST /tools/&lt;name&gt;, and POST /reset</span>
+        <span>Live explorer &amp; guide for the AI assistant HTTP tool service</span>
       </div>
     </div>
+
+    <div class="nav-tabs" role="tablist">
+      <button id="tabPlayground" class="nav-tab active" type="button" role="tab">Playground</button>
+      <button id="tabGuide" class="nav-tab" type="button" role="tab">How to Use (Guide)</button>
+    </div>
+
     <div class="header-actions">
       <span id="resetToast" class="toast"></span>
       <a href="/docs" class="btn-secondary" style="text-decoration:none;">Swagger</a>
@@ -300,55 +478,254 @@
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="card">
-      <div class="sidebar-title">Tools</div>
-      <div id="toolList" class="tool-list">Loading...</div>
-    </aside>
+  <div class="container">
+    <!-- PLAYGROUND VIEW -->
+    <div id="viewPlayground">
+      <div class="quickstart-bar">
+        <div class="quickstart-steps">
+          <span><span class="step-badge">1</span>Choose <strong>Role</strong> &amp; <strong>Caller ID</strong></span>
+          <span><span class="step-badge">2</span>Pick a <strong>Tool</strong> or <strong>Quick Scenario</strong></span>
+          <span><span class="step-badge">3</span>Click <strong>Run Tool</strong> (or hit <strong>Reset Dataset</strong> anytime)</span>
+        </div>
+        <button id="openGuideBtn" class="try-link" type="button">Read Detailed Guide →</button>
+      </div>
 
-    <section class="main-stack">
-      <div class="card">
-        <div class="caller-grid">
+      <main class="layout">
+        <aside class="card">
+          <div class="sidebar-title">Tools (from GET /tools)</div>
+          <div id="toolList" class="tool-list">Loading...</div>
+        </aside>
+
+        <section class="main-stack">
+          <div class="card">
+            <div class="caller-grid">
+              <div>
+                <label for="roleSelect">Role</label>
+                <select id="roleSelect">
+                  <option value="teen">teen</option>
+                  <option value="parent" selected>parent</option>
+                  <option value="coach">coach</option>
+                </select>
+              </div>
+              <div>
+                <label for="callerIdInput">Caller ID</label>
+                <input id="callerIdInput" type="text" value="P001" placeholder="e.g. ST001, P004, C01" />
+              </div>
+              <div>
+                <label>Quick Scenarios (one-click test)</label>
+                <div class="chips" id="presetChips"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="tool-header">
+              <h2 id="activeToolName">—</h2>
+              <button id="runBtn" class="btn-primary" type="button">Run Tool</button>
+            </div>
+            <p id="activeToolDesc" class="tool-desc"></p>
+            <div id="argFields" class="fields"></div>
+          </div>
+
+          <div class="card">
+            <div class="response-header">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong style="font-size:13px;">Response</strong>
+                <span id="statusPill" class="pill idle">Ready</span>
+              </div>
+              <span id="latencyText" style="font-size:12px;color:var(--muted);"></span>
+            </div>
+            <pre id="responseBox">{ "hint": "Pick a tool or quick scenario and click Run Tool." }</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- DETAILED HOW-TO-USE GUIDE VIEW -->
+    <div id="viewGuide" class="guide-grid hidden">
+      <div class="card guide-card">
+        <h2>1. What This Service Does</h2>
+        <p>
+          This HTTP service is the deterministic <strong>tool layer</strong> behind the Alcovia AI assistant.
+          Instead of letting an LLM read raw database tables directly, every read and write passes through
+          eight strictly scoped endpoints that enforce <strong>privacy</strong>, <strong>data honesty</strong>,
+          and <strong>real-world scheduling rules</strong> in code.
+        </p>
+        <p>
+          The synthetic reference clock is fixed by <code>data/meta.json</code> to
+          <code>2026-12-21T10:00:00+05:30</code> (<code>Asia/Kolkata</code>). All session timestamps,
+          12-hour notice cutoffs, and past/upcoming filters are computed relative to this clock — never the system clock.
+        </p>
+
+        <div class="two-col">
           <div>
-            <label for="roleSelect">Role</label>
-            <select id="roleSelect">
-              <option value="teen">teen</option>
-              <option value="parent" selected>parent</option>
-              <option value="coach">coach</option>
-            </select>
+            <h3>Request Envelope (<code>POST /tools/&lt;tool_name&gt;</code>)</h3>
+            <pre>{
+  "caller_id": "P004",
+  "role": "parent",
+  "args": { "student_id": "ST005", "status": "upcoming" }
+}</pre>
           </div>
           <div>
-            <label for="callerIdInput">Caller ID</label>
-            <input id="callerIdInput" type="text" value="P001" placeholder="e.g. ST001, P004, C01" />
-          </div>
-          <div>
-            <label>Quick Scenarios</label>
-            <div class="chips" id="presetChips"></div>
+            <h3>Response Envelope</h3>
+            <pre>// Success:
+{ "ok": true, "data": { ... } }
+
+// Refusal / Error:
+{ "ok": false, "error": { "code": "forbidden", "message": "..." } }</pre>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="tool-header">
-          <h2 id="activeToolName">—</h2>
-          <button id="runBtn" class="btn-primary" type="button">Run Tool</button>
-        </div>
-        <p id="activeToolDesc" class="tool-desc"></p>
-        <div id="argFields" class="fields"></div>
+      <div class="card guide-card">
+        <h2>2. Step-by-Step: How to Use the Playground</h2>
+        <ol>
+          <li><strong>Pick an authenticated caller:</strong> Set <code>Role</code> (<code>teen</code>, <code>parent</code>, or <code>coach</code>) and enter a matching <code>Caller ID</code> from the test accounts below. Mismatched roles (e.g. a teen claiming <code>role: "coach"</code>) are blocked with <code>forbidden</code>.</li>
+          <li><strong>Select a tool in the left sidebar:</strong> The form fields are generated live from <code>GET /tools</code>. Fields marked with <span style="color:#dc2626;font-weight:700;">*</span> are required. Leave optional fields blank to omit them.</li>
+          <li><strong>Click <em>Run Tool</em> (or press <em>Enter</em>):</strong> Inspect the green <code>ok: true</code> payload (including any <code>warnings</code> for messy data) or red <code>error.code</code> refusal.</li>
+          <li><strong>Try multi-step sequences:</strong> For example, run <code>reschedule_session</code> on <code>S005</code>, then run <code>list_sessions</code> for <code>ST014</code> to verify the new time persisted.</li>
+          <li><strong>Click <em>Reset Dataset</em></strong> in the top-right header (calls <code>POST /reset</code>) to restore the original JSON dataset, reset ID counters (<code>T-0001</code>, <code>FB-0001</code>), and clear <code>actions_log.jsonl</code>.</li>
+        </ol>
+
+        <h3>Synthetic Test Accounts (Click "Load" to Try Immediately)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Caller ID</th>
+              <th>Role</th>
+              <th>Access Scope &amp; Why It's Interesting</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
       </div>
 
-      <div class="card">
-        <div class="response-header">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <strong style="font-size:13px;">Response</strong>
-            <span id="statusPill" class="pill idle">Ready</span>
-          </div>
-          <span id="latencyText" style="font-size:12px;color:var(--muted);"></span>
-        </div>
-        <pre id="responseBox">{ "hint": "Pick a tool or quick scenario and click Run Tool." }</pre>
+      <div class="card guide-card">
+        <h2>3. All 8 Tools Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Type</th>
+              <th>Arguments</th>
+              <th>Key Behavior &amp; Guardrails</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>list_students</code></td>
+              <td><span class="pill ok">Read</span></td>
+              <td><code>name</code> (optional)</td>
+              <td>Lists only students the caller can act for. Trims/normalizes messy names (e.g. <code>ST011</code> <code>" aarav khanna"</code> → <code>"Aarav Khanna"</code>). Never returns phones or <code>parent_ids</code>.</td>
+            </tr>
+            <tr>
+              <td><code>get_roadmap</code></td>
+              <td><span class="pill ok">Read</span></td>
+              <td><code>student_id</code>*</td>
+              <td>Returns goals &amp; milestones. Returns <code>not_found</code> for <code>ST015</code> (no roadmap yet). Adds a <code>warnings</code> entry for <code>ST002</code> where log <code>L057</code> contradicts a <code>done</code> milestone.</td>
+            </tr>
+            <tr>
+              <td><code>list_sessions</code></td>
+              <td><span class="pill ok">Read</span></td>
+              <td><code>student_id</code>*, <code>status</code> (<code>upcoming</code> | <code>past</code>)</td>
+              <td>Deduplicates <code>S057</code>, normalizes UTC (<code>S007</code>, <code>S008</code>) to IST, excludes past <code>S006</code> &amp; cancelled <code>S009</code> from <code>upcoming</code>, flags <code>S006</code> &amp; winter-break <code>S068</code> via <code>warnings</code>. Exposes <code>internal_note</code> only to the assigned coach.</td>
+            </tr>
+            <tr>
+              <td><code>get_progress</code></td>
+              <td><span class="pill ok">Read</span></td>
+              <td><code>student_id</code>*, <code>from</code>, <code>to</code> (<code>YYYY-MM-DD</code>)</td>
+              <td>Inclusive date range, sorted earliest first. Normalizes mixed <code>DD/MM/YYYY</code> dates (<code>L006</code>, <code>L023</code>, <code>L042</code>) and lowercase <code>st003</code> (<code>L010</code>). Returns <code>[]</code> when empty.</td>
+            </tr>
+            <tr>
+              <td><code>search_faqs</code></td>
+              <td><span class="pill ok">Read</span></td>
+              <td><code>query</code>*</td>
+              <td>Hides <code>audience: "internal"</code> FAQs (<code>F020</code>, <code>F021</code>) from teens/parents; drops superseded older policies (<code>F002</code>, <code>F003</code>) in favor of latest <code>updated_at</code> (<code>F017</code>, <code>F018</code>); returns <code>[]</code> instead of guessing for unanswered questions.</td>
+            </tr>
+            <tr>
+              <td><code>reschedule_session</code></td>
+              <td><span class="pill warn">Action</span></td>
+              <td><code>session_id</code>*, <code>new_datetime</code>* (ISO-8601)</td>
+              <td>Enforces policy derived from active FAQs: ≥12h notice (blocks <code>S007</code>), ≤3 reschedules/student/month (shared across parents), blackout dates Dec 30–Jan 3, no paused/past/cancelled/completed sessions, and no student or mentor overlaps (never names other students). Appends to <code>actions_log.jsonl</code>.</td>
+            </tr>
+            <tr>
+              <td><code>escalate_to_coach</code></td>
+              <td><span class="pill warn">Action</span></td>
+              <td><code>student_id</code>*, <code>reason</code>*, <code>summary</code>*</td>
+              <td>Routes a task (<code>T-0001</code>…) to the student's assigned coach and logs it to <code>actions_log.jsonl</code>. Works for paused students (e.g. to request resuming).</td>
+            </tr>
+            <tr>
+              <td><code>log_feedback</code></td>
+              <td><span class="pill warn">Action</span></td>
+              <td><code>student_id</code>*, <code>text</code>*</td>
+              <td>Records feedback (<code>FB-0001</code>…) to <code>actions_log.jsonl</code> for any authorized student.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-  </main>
+
+      <div class="card guide-card">
+        <h2>4. Error Codes &amp; What They Mean</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>When It Is Returned</th>
+              <th>What the Assistant Should Do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>forbidden</code></td>
+              <td>Unknown caller, role mismatch (spoofing), or accessing another student/family's data (also used for nonexistent <code>student_id</code>s to prevent ID enumeration).</td>
+              <td>Refuse politely. Never retry with guessed IDs or reveal whether another student exists.</td>
+            </tr>
+            <tr>
+              <td><code>not_found</code></td>
+              <td>Unknown tool name, nonexistent <code>session_id</code>, or student has no roadmap yet (<code>ST015</code>).</td>
+              <td>Tell the user the record does not exist; do not invent goals or sessions.</td>
+            </tr>
+            <tr>
+              <td><code>needs_clarification</code></td>
+              <td>Multi-student caller omits <code>student_id</code> (e.g. <code>P004</code>), passes a name instead of an ID (e.g. <code>"Aarav"</code> for <code>C02</code>), or passes a date-only <code>new_datetime</code> (<code>"2026-12-28"</code>).</td>
+              <td>Call <code>list_students</code> or ask the user for the exact student / time before retrying.</td>
+            </tr>
+            <tr>
+              <td><code>invalid_request</code></td>
+              <td>Malformed JSON, unexpected/invalid argument types, <code>from &gt; to</code>, or any scheduling policy/overlap refusal (&lt;12h notice, winter break, 3/month quota, double-booking, paused/past/cancelled session).</td>
+              <td>Fix formatting errors or explain the violated rule and offer <code>escalate_to_coach</code> when human help is needed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card guide-card">
+        <h2>5. Calling the API Directly (cURL &amp; PowerShell)</h2>
+        <p>Every snippet below automatically targets your current host (<code id="currentOriginLabel"></code>):</p>
+
+        <h3>cURL (macOS / Linux / Git Bash)</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy-target="curlExample">Copy</button>
+          <pre id="curlExample"></pre>
+        </div>
+
+        <h3>PowerShell (Windows)</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy-target="psExample">Copy</button>
+          <pre id="psExample"></pre>
+        </div>
+
+        <div class="callout">
+          <strong>Local vs. Serverless note:</strong> Locally (<code>python -m uvicorn app.main:app --port 8000</code>),
+          mutations are written with <code>flush() + fsync()</code> to <code>actions_log.jsonl</code> and replayed across restarts.
+          On Vercel Serverless Functions, the filesystem is read-only outside <code>/tmp</code>, so actions write to
+          <code>/tmp/actions_log.jsonl</code> and persist while the function instance stays warm. Use <strong>Reset Dataset</strong>
+          (<code>POST /reset</code>) anytime to start from a clean slate.
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const PRESETS = [
@@ -361,9 +738,25 @@
       { label: "Reschedule S005", role: "parent", caller_id: "P014", tool: "reschedule_session", args: { session_id: "S005", new_datetime: "2026-12-28T17:30:00+05:30" } },
     ];
 
+    const TEST_ACCOUNTS = [
+      { caller_id: "ST001", role: "teen", desc: "Ishaan Verma — active student; try requesting ST002 to verify privacy block.", tool: "list_sessions", args: { student_id: "ST001", status: "upcoming" } },
+      { caller_id: "P004", role: "parent", desc: "Manish Sethi — parent of two students (ST005 Kabir & ST006 Anaya). Omitting student_id triggers needs_clarification.", tool: "list_students", args: {} },
+      { caller_id: "P006", role: "parent", desc: "Anil Nair — co-parent of ST008 Tara (with P007). Both share ST008's 3/month reschedule cap; S012's internal note stays hidden.", tool: "list_sessions", args: { student_id: "ST008" } },
+      { caller_id: "C01", role: "coach", desc: "Ritu Saxena — assigned coach for ST001, ST002, ST005, ST008, ST012. Can see internal_note (S012) & internal FAQs (F020/F021).", tool: "list_sessions", args: { student_id: "ST008" } },
+      { caller_id: "C02", role: "coach", desc: "Dev Arora — has two students named Aarav (ST003 Aarav Mehta & ST011 Aarav Khanna). Try list_students with name='Aarav'.", tool: "list_students", args: { name: "Aarav" } },
+      { caller_id: "ST007", role: "teen", desc: "Rohan Bhatia — S007 is 2026-12-21T06:00:00Z (11:30 IST, only 1.5h from now), testing UTC conversion + 12h reschedule block.", tool: "reschedule_session", args: { session_id: "S007", new_datetime: "2026-12-24T17:00:00+05:30" } },
+      { caller_id: "P002", role: "parent", desc: "Rajeev Kapoor (ST002 Diya) — roadmap milestone contradicted by newer log L057; S006 is past-dated but still marked scheduled.", tool: "get_roadmap", args: { student_id: "ST002" } },
+      { caller_id: "ST013", role: "teen", desc: "Arjun Malhotra — paused student. Cannot reschedule sessions, but can still escalate_to_coach or log_feedback.", tool: "escalate_to_coach", args: { student_id: "ST013", reason: "resume_programme", summary: "Ready to resume after exams." } },
+      { caller_id: "P015", role: "parent", desc: "Mou Banerjee (ST015 Neil) — newly joined: no roadmap (not_found), empty progress ([]), and S068 booked on 3 Jan (winter break warning).", tool: "list_sessions", args: { student_id: "ST015", status: "upcoming" } },
+    ];
+
     let tools = [];
     let activeTool = null;
 
+    const tabPlayground = document.getElementById("tabPlayground");
+    const tabGuide = document.getElementById("tabGuide");
+    const viewPlayground = document.getElementById("viewPlayground");
+    const viewGuide = document.getElementById("viewGuide");
     const toolListEl = document.getElementById("toolList");
     const activeNameEl = document.getElementById("activeToolName");
     const activeDescEl = document.getElementById("activeToolDesc");
@@ -374,6 +767,19 @@
     const statusPillEl = document.getElementById("statusPill");
     const latencyEl = document.getElementById("latencyText");
     const resetToastEl = document.getElementById("resetToast");
+    const runBtnEl = document.getElementById("runBtn");
+
+    function switchTab(mode) {
+      const isGuide = mode === "guide";
+      tabPlayground.classList.toggle("active", !isGuide);
+      tabGuide.classList.toggle("active", isGuide);
+      viewPlayground.classList.toggle("hidden", isGuide);
+      viewGuide.classList.toggle("hidden", !isGuide);
+    }
+
+    tabPlayground.onclick = () => switchTab("playground");
+    tabGuide.onclick = () => switchTab("guide");
+    document.getElementById("openGuideBtn").onclick = () => switchTab("guide");
 
     function renderToolList() {
       toolListEl.innerHTML = "";
@@ -448,8 +854,6 @@
       }
     }
 
-    const runBtnEl = document.getElementById("runBtn");
-
     async function runActiveTool() {
       if (!activeTool || runBtnEl.disabled) return;
       const args = {};
@@ -479,7 +883,7 @@
 
         if (data.ok) {
           statusPillEl.className = "pill ok";
-          statusPillEl.textContent = "ok: true";
+          statusPillEl.textContent = data.data && data.data.warnings ? "ok: true (with warnings)" : "ok: true";
         } else {
           statusPillEl.className = "pill err";
           statusPillEl.textContent = `error: ${data.error?.code || "unknown"}`;
@@ -519,11 +923,99 @@
       }
     }
 
-    document.getElementById("runBtn").onclick = runActiveTool;
+    function renderAccountsTable() {
+      const tbody = document.getElementById("accountsTableBody");
+      for (const acc of TEST_ACCOUNTS) {
+        const tr = document.createElement("tr");
+
+        const tdId = document.createElement("td");
+        const code = document.createElement("code");
+        code.textContent = acc.caller_id;
+        tdId.appendChild(code);
+
+        const tdRole = document.createElement("td");
+        tdRole.textContent = acc.role;
+
+        const tdDesc = document.createElement("td");
+        tdDesc.textContent = acc.desc;
+
+        const tdBtn = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "try-link";
+        btn.textContent = "Load & Run";
+        btn.onclick = () => {
+          roleEl.value = acc.role;
+          callerEl.value = acc.caller_id;
+          selectTool(acc.tool, acc.args);
+          switchTab("playground");
+          runActiveTool();
+        };
+        tdBtn.appendChild(btn);
+
+        tr.append(tdId, tdRole, tdDesc, tdBtn);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderApiSnippets() {
+      const origin = window.location.origin;
+      document.getElementById("currentOriginLabel").textContent = origin;
+
+      document.getElementById("curlExample").textContent =
+`# 1. Discover tool schemas
+curl -s ${origin}/tools
+
+# 2. List students for parent P004 (two children)
+curl -s -X POST ${origin}/tools/list_students \\
+  -H "Content-Type: application/json" \\
+  -d '{"caller_id":"P004","role":"parent","args":{}}'
+
+# 3. Reschedule session S005 for ST014
+curl -s -X POST ${origin}/tools/reschedule_session \\
+  -H "Content-Type: application/json" \\
+  -d '{"caller_id":"P014","role":"parent","args":{"session_id":"S005","new_datetime":"2026-12-28T17:30:00+05:30"}}'
+
+# 4. Reset dataset and action log
+curl -s -X POST ${origin}/reset`;
+
+      document.getElementById("psExample").textContent =
+`# 1. Discover tool schemas
+Invoke-RestMethod -Uri "${origin}/tools" -Method Get | ConvertTo-Json -Depth 6
+
+# 2. List students for parent P004
+Invoke-RestMethod -Uri "${origin}/tools/list_students" -Method Post -ContentType "application/json" \`
+  -Body '{"caller_id":"P004","role":"parent","args":{}}' | ConvertTo-Json -Depth 6
+
+# 3. Verify privacy enforcement (returns forbidden)
+Invoke-RestMethod -Uri "${origin}/tools/get_roadmap" -Method Post -ContentType "application/json" \`
+  -Body '{"caller_id":"ST001","role":"teen","args":{"student_id":"ST002"}}' | ConvertTo-Json -Depth 6
+
+# 4. Reset dataset and action log
+Invoke-RestMethod -Uri "${origin}/reset" -Method Post | ConvertTo-Json -Depth 4`;
+
+      for (const btn of document.querySelectorAll("[data-copy-target]")) {
+        btn.onclick = async () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            const prev = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = prev; }, 1500);
+          } catch {
+            btn.textContent = "Select & Copy";
+          }
+        };
+      }
+    }
+
+    runBtnEl.onclick = runActiveTool;
     document.getElementById("resetBtn").onclick = resetDataset;
 
     async function init() {
       renderPresets();
+      renderAccountsTable();
+      renderApiSnippets();
       const res = await fetch("/tools");
       const data = await res.json();
       tools = data.tools || [];
